@@ -1,0 +1,349 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Offers - Nutrition Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #ff4757, #ff6b7a);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .offers-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .offer-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 2px solid #ff4757;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .offer-badge {
+            background: #ff4757;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .offer-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .offer-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff4757;
+            margin-bottom: 10px;
+        }
+
+        .offer-original {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+
+        .offer-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #ff3333;
+            transform: translateY(-2px);
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #6c757d;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 20px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+    </style>
+    {% load static %}
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <nav>
+                <a href="/" class="logo">🥗 Nutrition Store</a>
+                <ul class="nav-menu">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="{% url 'shop_products' %}">Shop by Products</a></li>
+                    <li><a href="{% url 'shop_goal' %}">Shop by Goal</a></li>
+                    <li><a href="{% url 'offers' %}">Hot Offers</a></li>
+                    <li><a href="{% url 'protein_calculator' %}">Protein Calculator</a></li>
+                
+                  
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>🔥 Hot Offers & Deals</h1>
+            <p>Don't miss out on our exclusive discounts and special promotions!</p>
+        </div>
+    </section>
+
+    <section class="offers-section">
+        <h2>Current Special Offers</h2>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-badge">LIMITED TIME</div>
+                <h3 class="offer-title">Premium Whey Protein</h3>
+                <p class="offer-price">₹4000 <span class="offer-original">₹5000 </span></p>
+                <p class="offer-description">High-quality whey protein isolate with 25g protein per serving. Perfect for muscle building and recovery.</p>
+                <a href="{% url 'shop_products' %}" class="cta-button">Shop Now</a>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">BEST SELLER</div>
+                <h3 class="offer-title">Mass Gainer </h3>
+                <p class="offer-price">₹3000 <span class="offer-original">₹4000</span></p>
+                <p class="offer-description">Complete mass gainer package with 50g protein and 250g carbs per serving. Includes free shaker!</p>
+                <a href="{% url 'shop_products' %}" class="cta-button">Shop Now</a>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">FLASH SALE</div>
+                <h3 class="offer-title">Creatine Monohydrate</h3>
+                <p class="offer-price">₹1000 <span class="offer-original">₹1500</span></p>
+                <p class="offer-description">Pure micronized creatine monohydrate for enhanced strength and performance. 300g container.</p>
+                <a href="{% url 'shop_products' %}" class="cta-button">Shop Now</a>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">COMBO DEAL</div>
+                <h3 class="offer-title">Pre-Workout Stack</h3>
+                <p class="offer-price">₹1500 <span class="offer-original">₹2500</span></p>
+                <p class="offer-description">Energy-boosting pre-workout with BCAAs. Perfect combo for intense training sessions.</p>
+                <a href="{% url 'shop_products' %}" class="cta-button">Shop Now</a>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="/" class="back-button">← Back to Home</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Column 1 -->
+            <div class="footer-column">
+                <h3>CUSTOMER SERVICE</h3>
+                <ul>
+                    <li><a href="{% url 'faq' %}">FAQ</a></li>
+                    <li><a href="{% url 'return_policy' %}">Return Policy</a></li>
+                    <li><a href="{% url 'contact_us'%}">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 2 -->
+            <div class="footer-column">
+                <h3>ABOUT US</h3>
+                <ul>
+                    <li><a href="{% url 'privacypolicy' %}">Privacy Policy</a></li>
+                    <li><a href="{% url 'terms_conditions' %}">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3 -->
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <ul>
+                    <li><a href="{% url 'shop_products' %}">Shop By Product</a></li>
+                    <li><a href="{% url 'shop_goal' %}">Shop By Goal</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 4 -->
+            <div class="footer-column">
+                <h3>NEED HELP?</h3>
+                <p>📞 011 - 49594959</p>
+                <p><a href="mailto:indiacustomercare@gmail_.com">indiacustomercare@gmail_.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .footer {
+            background: #111;
+            color: white;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            width: 200px;
+            margin: 10px;
+        }
+
+        .footer-column h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: orange;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-column p {
+            color: #bbb;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+    </style>
+</body>
+</html>

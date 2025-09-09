@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    {% load static %}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: #222;
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: #ffdd57;
+            font-size: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-menu li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-menu li a:hover {
+            color: #ffdd57;
+        }
+
+        .container {
+            margin-top: 120px;
+            padding: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cart-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .cart-item p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .btn {
+            background: #ffdd57;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #f0c933;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">🥗 Nutrition Store</a>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products/">Shop</a></li>
+                <li><a href="{% url 'offers' %}">Offers</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Shopping Cart</h1>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 10px; margin: 10px 0; border-radius: 5px; background: #d4edda; color: #155724;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if cart_items %}
+            {% for item in cart_items %}
+                <div class="cart-item">
+                        {% if item.product.image %}
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+        {% else %}
+            <img src="{% static 'images/no-image.png' %}" alt="{{ item.product.name }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+        {% endif %}
+        <div class="cart-item-info">
+            <h3>{{ item.product.name }}</h3>
+            <p>Price: ₹{{ item.product.price }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Total: ₹{{ item.total }}</p>
+        </div>
+        <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-danger">Remove</a>
+    </div>
+{% endfor %}
+
+            <div class="cart-summary">
+                <h3>Total: ₹{{ total }}</h3>
+                <a href="/products/" class="btn">Continue Shopping</a>
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <h2>Your cart is empty</h2>
+                <a href="/products/" class="btn">Start Shopping</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Column 1 -->
+            <div class="footer-column">
+                <h3>CUSTOMER SERVICE</h3>
+                <ul>
+                    <li><a href="{% url 'faq' %}">FAQ</a></li>
+                    <li><a href="{% url 'return_policy' %}">Return Policy</a></li>
+                    <li><a href="{% url 'contact_us'%}">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 2 -->
+            <div class="footer-column">
+                <h3>ABOUT US</h3>
+                <ul>
+                    <li><a href="{% url 'privacypolicy' %}">Privacy Policy</a></li>
+                    <li><a href="{% url 'terms_conditions' %}">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3 -->
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <ul>
+                    <li><a href="{% url 'shop_products' %}">Shop By Product</a></li>
+                    <li><a href="{% url 'shop_goal' %}">Shop By Goal</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 4 -->
+            <div class="footer-column">
+                <h3>NEED HELP?</h3>
+                <p>📞 011 - 49594959</p>
+                <p><a href="mailto:indiacustomercare@gmail_.com">indiacustomercare@gmail_.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .footer {
+            background: #111;
+            color: white;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            width: 200px;
+            margin: 10px;
+        }
+
+        .footer-column h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: orange;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-column p {
+            color: #bbb;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+    </style>
+</body>
+</html>
